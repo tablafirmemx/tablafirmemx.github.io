@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tandas: turnos, fechas y cuánto recibe cada quien (gratis) · Tabla Firme MX</title>
+<meta name="description" content="Organiza una tanda gratis: número de participantes, aportación y frecuencia. Obtén el calendario de turnos con la fecha de cobro y el monto de cada número.">
+<link rel="canonical" href="https://tablafirmemx.github.io/tandas.html">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="index.html">Herramientas gratis</a><a href="cotizacion-con-iva.html">Cotización</a><a href="antiguedad-de-saldos.html">Cobranza</a></nav>
+<h1>Calculadora de tandas</h1>
+<p>Escribe cuántas personas entran, cuánto pone cada una y cada cuándo. Sale el calendario de turnos para compartirlo o imprimirlo. Gratis y sin registro.</p>
+</div></header>
+<main class="wrap">
+<div class="campos">
+<div><label for="nom">Nombre de la tanda</label><input id="nom" value="Tanda de la oficina"></div>
+<div><label for="n">Participantes (números)</label><input id="n" type="number" min="2" max="60" value="10"></div>
+<div><label for="ap">Aportación por número ($)</label><input id="ap" type="number" min="0" step="any" value="500"></div>
+<div><label for="fr">Frecuencia</label><select id="fr"><option value="7">Semanal</option><option value="15" selected>Quincenal (días 15 y fin de mes)</option><option value="30">Mensual</option></select></div>
+<div><label for="ini">Empieza a partir de</label><input id="ini" type="date"></div>
+</div>
+<p id="res"></p>
+<table id="t"><thead><tr><th>Número</th><th>Nombre</th><th>Fecha de cobro</th><th class="n">Recibe</th></tr></thead><tbody></tbody></table>
+<button onclick="window.print()" class="pri noimp">Imprimir o guardar PDF</button>
+<p class="nota">Esta calculadora es solo un registro para organizar. No es un servicio financiero ni garantiza los pagos: los acuerdos son entre los participantes.</p>
+
+<!-- CTA_TANDAS: agregar el enlace de «Control de Tandas MX» cuando el producto esté activo en Hotmart -->
+<div class="cta">
+<strong>¿Llevas la tanda en una libreta?</strong><br>
+Si además fías o vendes a crédito, la plantilla <em>Cobranza y Fiado MX</em> te dice quién te debe, cuánto y desde cuándo, y saca el estado de cuenta de cada cliente.<br>
+<a class="btn" href="https://pay.hotmart.com/D109215016J" rel="noopener">Ver la plantilla ($149 MXN con IVA)</a>
+</div>
+
+<h2>Cómo funciona una tanda</h2>
+<p>Cada participante aporta lo mismo en cada fecha. En cada turno, una persona recibe lo que juntaron todos: <strong>aportación × número de participantes</strong>. La tanda dura tantos turnos como participantes, y al final todos aportaron y recibieron lo mismo. Ejemplo: 10 personas que ponen $500 a la quincena; cada turno se entregan $5,000 y la tanda dura 10 quincenas (unos 5 meses).</p>
+</main>
+<footer><div class="wrap">Tabla Firme MX · Herramientas gratuitas para negocios en México.</div></footer>
+<script>
+const $=id=>document.getElementById(id),mx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const hoy=new Date();$('ini').value=hoy.toISOString().slice(0,10);
+const nombres=[];
+function sig(d,fr,k){const x=new Date(d);if(fr==7){x.setDate(x.getDate()+7*k);return x}
+if(fr==30){const dia=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+k);const fin=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(dia,fin));return x}
+let y=x.getFullYear(),m=x.getMonth(),q=x.getDate()<=15?0:1;let t=q+k;m+=Math.floor(t/2);q=t%2;return q===0?new Date(y,m,15):new Date(y,m+1,0)}
+function calc(){const n=Math.min(60,Math.max(2,Math.round(+$('n').value||2))),ap=+$('ap').value||0,fr=+$('fr').value,[a,b,c]=$('ini').value.split('-').map(Number),d0=new Date(a,b-1,c);
+let d=d0;if(fr==15){d=d0.getDate()<=15?new Date(a,b-1,15):new Date(a,b,0)}
+const tb=$('t').tBodies[0];tb.innerHTML='';const pozo=ap*n;let fin;
+for(let k=0;k<n;k++){const f=fr==15?sig(d,15,k):sig(d0,fr,k);fin=f;const tr=tb.insertRow();tr.innerHTML=`<td>${k+1}</td><td><input value="${nombres[k]||''}" placeholder="Nombre" oninput="nombres[${k}]=this.value"></td><td>${f.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</td><td class="n">${mx(pozo)}</td>`}
+$('res').innerHTML=`<strong>${$('nom').value}</strong>: ${n} números de ${mx(ap)}. Cada turno se entregan <strong>${mx(pozo)}</strong>. Cada participante aporta en total ${mx(pozo)} y recibe ${mx(pozo)}. Último cobro: ${fin.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}.`}
+['n','ap','fr','ini','nom'].forEach(id=>$(id).oninput=calc);calc();
+</script>
+</body>
+</html>

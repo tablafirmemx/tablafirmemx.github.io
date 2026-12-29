@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de cotización con IVA y anticipo (gratis) · Tabla Firme MX</title>
+<meta name="description" content="Haz una cotización gratis en línea: conceptos, cantidades y precio unitario; calcula subtotal, IVA 16 %, total, anticipo y saldo. Imprímela o guárdala en PDF.">
+<link rel="canonical" href="https://tablafirmemx.github.io/cotizacion-con-iva.html">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="index.html">Herramientas gratis</a><a href="tandas.html">Tandas</a><a href="antiguedad-de-saldos.html">Cobranza</a></nav>
+<h1>Calculadora de cotización con IVA y anticipo</h1>
+<p>Escribe tus conceptos y obtén el subtotal, el IVA, el total, el anticipo y el saldo. Gratis, sin registro y sin enviar datos: todo se calcula en tu navegador.</p>
+</div></header>
+<main class="wrap">
+<div class="campos">
+<div><label for="cliente">Cliente</label><input id="cliente" placeholder="Nombre del cliente"></div>
+<div><label for="iva">IVA</label><select id="iva"><option value="0.16">16 % (general)</option><option value="0.08">8 % (frontera)</option><option value="0">Sin IVA</option></select></div>
+<div><label for="ant">Anticipo (%)</label><input id="ant" type="number" min="0" max="100" value="50"></div>
+</div>
+<table id="t"><thead><tr><th>Concepto</th><th class="n">Cantidad</th><th>Unidad</th><th class="n">Precio unitario</th><th class="n">Importe</th><th class="noimp"></th></tr></thead><tbody></tbody></table>
+<button onclick="fila()" class="noimp">+ Agregar concepto</button>
+<button onclick="window.print()" class="pri noimp">Imprimir o guardar PDF</button>
+<table class="totales"><tr><td>Subtotal</td><td class="n" id="sub"></td></tr><tr><td id="livA">IVA</td><td class="n" id="viva"></td></tr><tr><td>Total</td><td class="n" id="tot"></td></tr><tr><td id="lant">Anticipo</td><td class="n" id="vant"></td></tr><tr><td>Saldo al terminar</td><td class="n" id="sal"></td></tr></table>
+<p class="nota">Esta herramienta no emite facturas (CFDI). Verifica la tasa de IVA que te corresponde con tu contador.</p>
+
+<div class="cta">
+<strong>¿Cotizas obras o remodelaciones seguido?</strong><br>
+La plantilla de Excel <em>Cotizador de Obra y Remodelación MX</em> guarda tu catálogo de conceptos, calcula precio unitario con destajo y desperdicio, saca la lista de compra y arma la cotización con anticipo. Sin macros.<br>
+<a class="btn" href="https://pay.hotmart.com/R109163727H?off=frhav9v8" rel="noopener">Ver la plantilla ($248.99 MXN con IVA)</a>
+</div>
+
+<h2>Cómo se calcula</h2>
+<p><strong>Importe</strong> = cantidad × precio unitario. <strong>IVA</strong> = subtotal × tasa. <strong>Total</strong> = subtotal + IVA. <strong>Anticipo</strong> = total × porcentaje. <strong>Saldo</strong> = total − anticipo. Ejemplo: subtotal $10,000 con IVA del 16 % da $11,600; con 50 % de anticipo pides $5,800 al iniciar y $5,800 al terminar.</p>
+</main>
+<footer><div class="wrap">Tabla Firme MX · Herramientas gratuitas para negocios en México. Los cálculos son orientativos.</div></footer>
+<script>
+const $=id=>document.getElementById(id),mx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+function fila(c='',q=1,u='pza',p=0){const tr=document.createElement('tr');tr.innerHTML=`<td><input value="${c}" placeholder="Ej. Colocación de piso"></td><td class="n"><input type="number" step="any" value="${q}"></td><td><input value="${u}"></td><td class="n"><input type="number" step="any" value="${p}"></td><td class="n imp"></td><td class="noimp"><button onclick="this.closest('tr').remove();calc()">✕</button></td>`;tr.oninput=calc;$('t').tBodies[0].appendChild(tr);calc()}
+function calc(){let s=0;for(const tr of $('t').tBodies[0].rows){const i=tr.querySelectorAll('input'),v=(+i[1].value||0)*(+i[3].value||0);tr.querySelector('.imp').textContent=mx(v);s+=v}
+const r=+$('iva').value,a=Math.min(100,Math.max(0,+$('ant').value||0))/100,iv=s*r,t=s+iv;$('sub').textContent=mx(s);$('livA').textContent='IVA '+(r*100)+' %';$('viva').textContent=mx(iv);$('tot').textContent=mx(t);$('lant').textContent='Anticipo '+(a*100)+' %';$('vant').textContent=mx(t*a);$('sal').textContent=mx(t-t*a)}
+['iva','ant'].forEach(id=>$(id).oninput=calc);
+fila('Colocación de piso cerámico',20,'m²',180);fila('Material: piso cerámico',22,'m²',245);
+</script>
+</body>
+</html>

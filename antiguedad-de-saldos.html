@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigüedad de saldos gratis: quién te debe y desde cuándo · Tabla Firme MX</title>
+<meta name="description" content="Calcula gratis la antigüedad de saldos de tus clientes: por vencer, 1–30, 31–60, 61–90 y más de 90 días. Ideal para tiendas que fían y negocios que venden a crédito.">
+<link rel="canonical" href="https://tablafirmemx.github.io/antiguedad-de-saldos.html">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="index.html">Herramientas gratis</a><a href="cotizacion-con-iva.html">Cotización</a><a href="tandas.html">Tandas</a></nav>
+<h1>Antigüedad de saldos: quién te debe y desde cuándo</h1>
+<p>Anota cada cuenta pendiente con su fecha de vencimiento. La tabla la acomoda por días de atraso para que sepas a quién cobrarle primero. Gratis, sin registro y sin enviar datos.</p>
+</div></header>
+<main class="wrap">
+<div class="campos"><div><label for="corte">Fecha de corte</label><input id="corte" type="date"></div></div>
+<table id="t"><thead><tr><th>Cliente</th><th class="n">Saldo</th><th>Vence</th><th class="n">Días de atraso</th><th>Estado</th><th class="noimp"></th></tr></thead><tbody></tbody></table>
+<button onclick="fila()" class="noimp">+ Agregar cuenta</button>
+<button onclick="window.print()" class="pri noimp">Imprimir o guardar PDF</button>
+<h2>Resumen por antigüedad</h2>
+<table id="r"><thead><tr><th>Tramo</th><th class="n">Cuentas</th><th class="n">Saldo</th><th class="n">% del total</th></tr></thead><tbody></tbody></table>
+
+<div class="cta">
+<strong>¿Fías todos los días?</strong><br>
+La plantilla de Excel <em>Cobranza y Fiado MX</em> registra cada venta a crédito y cada abono, calcula el saldo de cada cliente y su antigüedad, y saca su estado de cuenta listo para mandar. Sin macros.<br>
+<a class="btn" href="https://pay.hotmart.com/D109215016J" rel="noopener">Ver la plantilla ($149 MXN con IVA)</a>
+</div>
+
+<h2>Qué es la antigüedad de saldos</h2>
+<p>Es acomodar lo que te deben según cuántos días lleva vencido. Entre más viejo es un saldo, más difícil es cobrarlo, así que conviene atender primero los tramos de 61–90 y más de 90 días y dejar de fiarle a quien ya está ahí.</p>
+</main>
+<footer><div class="wrap">Tabla Firme MX · Herramientas gratuitas para negocios en México.</div></footer>
+<script>
+const $=id=>document.getElementById(id),mx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const T=[['Por vencer',-Infinity,0],['1–30 días',1,30],['31–60 días',31,60],['61–90 días',61,90],['Más de 90 días',91,Infinity]];
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),hoy=new Date();$('corte').value=iso(hoy);
+const dias=k=>{const d=new Date(hoy);d.setDate(d.getDate()+k);return iso(d)};
+function fila(c='',s=0,v=iso(hoy)){const tr=document.createElement('tr');tr.innerHTML=`<td><input value="${c}" placeholder="Nombre"></td><td class="n"><input type="number" step="any" value="${s}"></td><td><input type="date" value="${v}"></td><td class="n d"></td><td class="e"></td><td class="noimp"><button onclick="this.closest('tr').remove();calc()">✕</button></td>`;tr.oninput=calc;$('t').tBodies[0].appendChild(tr);calc()}
+function calc(){const corte=new Date($('corte').value+'T00:00'),acc=T.map(()=>[0,0]);let tot=0;
+for(const tr of $('t').tBodies[0].rows){const i=tr.querySelectorAll('input'),s=+i[1].value||0,v=new Date(i[2].value+'T00:00'),d=Math.round((corte-v)/864e5);const k=T.findIndex(t=>d>=t[1]&&d<=t[2]);tr.querySelector('.d').textContent=isNaN(d)?'':Math.max(0,d);tr.querySelector('.e').textContent=k<0?'':T[k][0];tr.querySelector('.e').className='e'+(k>=3?' alerta':'');if(k>=0&&s>0){acc[k][0]++;acc[k][1]+=s;tot+=s}}
+$('r').tBodies[0].innerHTML=T.map((t,k)=>`<tr><td>${t[0]}</td><td class="n">${acc[k][0]}</td><td class="n">${mx(acc[k][1])}</td><td class="n">${tot?(acc[k][1]/tot*100).toFixed(1):'0.0'} %</td></tr>`).join('')+`<tr><th>Total</th><th class="n">${acc.reduce((a,b)=>a+b[0],0)}</th><th class="n">${mx(tot)}</th><th class="n">100 %</th></tr>`}
+$('corte').oninput=calc;
+fila('Doña Lupe',670,dias(5));fila('Don Beto',2400,dias(-20));fila('Taller Ramírez',750,dias(-45));fila('Sra. Carmen',1630,dias(-95));
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+:root{--azul:#1f3a5f;--verde:#2e7d32;--gris:#f2f4f7;--texto:#1d2430;--borde:#d5dbe3}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--azul);color:#fff;padding:34px 0 28px}
+header a{color:#fff}
+header h1{margin:0 0 8px;font-size:clamp(24px,4.5vw,36px);line-height:1.15}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{font-size:14px;margin-bottom:14px}
+nav a{margin-right:14px;text-decoration:none;opacity:.9}
+main{padding:26px 0 40px}
+h2{color:var(--azul);font-size:22px;margin:28px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--borde);padding:6px 8px;text-align:left}
+th{background:var(--gris)}
+td.n,th.n{text-align:right;white-space:nowrap}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--borde);border-radius:6px;width:100%}
+td input{border:0;padding:4px;background:transparent}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.campos label{font-size:14px;font-weight:600;display:block}
+button{font:inherit;cursor:pointer;border:1px solid var(--azul);background:#fff;color:var(--azul);padding:7px 14px;border-radius:6px;margin:8px 8px 0 0}
+button.pri{background:var(--azul);color:#fff}
+.totales{margin:14px 0 0 auto;max-width:360px}
+.totales td{font-weight:600}
+.cta{background:var(--gris);border-left:5px solid var(--verde);padding:16px 18px;margin:30px 0;border-radius:6px}
+.cta a.btn{display:inline-block;background:var(--verde);color:#fff;font-weight:700;padding:10px 18px;border-radius:6px;text-decoration:none;margin-top:8px}
+.nota{font-size:13px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--borde);border-radius:8px;padding:16px}
+.card h3{margin:0 0 6px;color:var(--azul);font-size:18px}
+.card a{font-weight:700}
+.alerta{color:#b3261e;font-weight:600}
+footer{border-top:1px solid var(--borde);padding:18px 0;font-size:13px;color:#555}
+@media print{header nav,button,.cta,footer,.noimp{display:none!important}header{background:#fff;color:#000;padding:0}}
